@@ -103,7 +103,7 @@ body {
       aspect-ratio: 2 / 3;
       width: auto;
       height: 100%;
-      background-image: url(assets/White-noise.gif);
+      background: transparent;
       position: relative;
       overflow: hidden;
       canvas {
@@ -146,4 +146,11 @@ body {
       }
     }
   }
+}
+body.transparent-output main #output {
+  background-image: none;
+  background-color: transparent;
+}
+body.transparent-output main #output canvas {
+  background-color: transparent;
 }

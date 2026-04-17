@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster Generator - App3 (Cluster Draw)</title>
+    <link rel="stylesheet" href="main.css" />
+    <script src="./skmeans-master/dist/browser/skmeans.min.js"></script>
+  </head>
+  <body class="transparent-output">
+    <nav>
+      <label for="image-upload">Choose an image:</label>
+      <input
+        type="file"
+        id="image-upload"
+        name="image-upload"
+        accept="image/png, image/jpeg, image/webp, image/avif"
+      />
+      
+      <label for="cluster-count">Cluster Count</label>
+      <input type="range" id="cluster-count" name="cluster-count" min="2" max="12" step="1" value="7" />
+      <output id="cluster-count-value" for="cluster-count">7</output>
+      <label for="show-guides">Show Guides</label>
+      <input type="checkbox" id="show-guides" name="show-guides" checked />
+      
+      <button id="generate-poster" type="button">Generate Poster</button>
+      <div id="generation-loading" class="loading" aria-live="polite" aria-hidden="true">
+        <div class="loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loading-bar" class="loading-fill"></div>
+        </div>
+        <p id="loading-label" class="loading-label">Generating poster...</p>
+      </div>
+    </nav>
+    <main>
+      <section id="preview" class="pane">
+        <img
+          id="ogImg"
+          src=""
+          width="1920"
+          height="1288"
+          alt="upload an image..."
+        />
+      </section>
+      <section id="output" class="pane">
+        <canvas id="ctx-o" aria-label="Poster output canvas"></canvas>
+      </section>
+    </main>
+    <script src="app3.js"></script>
+  </body>
+</html>

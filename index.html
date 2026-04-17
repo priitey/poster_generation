@@ -9,63 +9,10 @@
   </head>
   <body>
     <nav>
-      <label for="image-upload">Choose an image:</label>
-      <input
-        type="file"
-        id="image-upload"
-        name="image-upload"
-        accept="image/png, image/jpeg, image/webp, image/avif"
-      />
-      <label for="header-txt">Header Text</label>
-      <input type="text" id="header-txt" name="header-txt" />
-      <label for="subheader-txt">Subheader Text</label>
-      <input type="text" id="subheader-txt" name="subheader-txt" />
-      <label for="cluster-count">Cluster Count</label>
-      <input type="range" id="cluster-count" name="cluster-count" min="2" max="12" step="1" value="7" />
-      <output id="cluster-count-value" for="cluster-count">7</output>
-      <label for="pixelate-min-blocks">Pixelate Min Blocks</label>
-      <input
-        type="range"
-        id="pixelate-min-blocks"
-        name="pixelate-min-blocks"
-        min="1"
-        max="120"
-        step="1"
-        value="2"
-      />
-      <output id="pixelate-min-blocks-value" for="pixelate-min-blocks">2</output>
-      <label for="pixelate-max-blocks">Pixelate Max Blocks</label>
-      <input
-        type="range"
-        id="pixelate-max-blocks"
-        name="pixelate-max-blocks"
-        min="1"
-        max="120"
-        step="1"
-        value="36"
-      />
-      <output id="pixelate-max-blocks-value" for="pixelate-max-blocks">36</output>
-      <button id="generate-poster" type="button">Generate Poster</button>
-      <div id="generation-loading" class="loading" aria-live="polite" aria-hidden="true">
-        <div class="loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="loading-bar" class="loading-fill"></div>
-        </div>
-        <p id="loading-label" class="loading-label">Generating poster...</p>
-      </div>
+      <a href="ripple.html">Ripple Poster</a>
+      <a href="trio.html">Trio Poster</a>
+      <a href="draw.html">Draw Poster</a>
     </nav>
-    <main>
-      <section id="preview" class="pane">
-        <img
-          id="ogImg"
-          src="assets/White-noise.gif"
-          width="1920"
-          height="1288"
-        />
-      </section>
-      <section id="output" class="pane">
-        <canvas id="ctx-o" aria-label="Poster output canvas"></canvas>
-      </section>
-    </main>
-    <script src="app.js"></script>
+    
   </body>
 </html>

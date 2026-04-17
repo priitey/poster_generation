@@ -114,6 +114,13 @@ body main #output canvas {
   height: 100%;
   display: block;
 }
+body.transparent-output main #output {
+  background-image: none;
+  background-color: transparent;
+}
+body.transparent-output main #output canvas {
+  background-color: transparent;
+}
 body main #output.is-generating canvas,
 body main #output.is-generating .text-layer {
   opacity: 0;

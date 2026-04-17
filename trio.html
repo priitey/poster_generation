@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster Generator - App2 (Three Treatments)</title>
+    <link rel="stylesheet" href="main.css" />
+    <script src="./skmeans-master/dist/browser/skmeans.min.js"></script>
+  </head>
+  <body>
+    <nav>
+      <label for="image-upload">Choose an image:</label>
+      <input
+        type="file"
+        id="image-upload"
+        name="image-upload"
+        accept="image/png, image/jpeg, image/webp, image/avif"
+      />
+      
+      <label for="cluster-count">Cluster Count</label>
+      <input type="range" id="cluster-count" name="cluster-count" min="2" max="12" step="1" value="7" />
+      <output id="cluster-count-value" for="cluster-count">7</output>
+
+      <label for="scale-factor">Scale Factor</label>
+      <input type="range" id="scale-factor" name="scale-factor" min="1" max="5" step="0.1" value="2" />
+      <output id="scale-factor-value" for="scale-factor">2.0</output>
+
+      <label for="duplicate-count">Duplicate Count</label>
+      <input type="range" id="duplicate-count" name="duplicate-count" min="1" max="20" step="1" value="8" />
+      <output id="duplicate-count-value" for="duplicate-count">8</output>
+
+      <label for="stretch-pixels">Stretch Pixels</label>
+      <input
+        type="range"
+        id="stretch-pixels"
+        name="stretch-pixels"
+        min="100"
+        max="10000"
+        step="50"
+        value="300"
+      />
+      <output id="stretch-pixels-value" for="stretch-pixels">300</output>
+      
+      <button id="generate-poster" type="button">Generate Poster</button>
+      <div id="generation-loading" class="loading" aria-live="polite" aria-hidden="true">
+        <div class="loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loading-bar" class="loading-fill"></div>
+        </div>
+        <p id="loading-label" class="loading-label">Generating poster...</p>
+      </div>
+    </nav>
+    <main>
+      <section id="preview" class="pane">
+        <img
+          id="ogImg"
+          src="assets/White-noise.gif"
+          width="1920"
+          height="1288"
+          alt="Original image"
+        />
+      </section>
+      <section id="output" class="pane">
+        <canvas id="ctx-o" aria-label="Poster output canvas"></canvas>
+      </section>
+    </main>
+    <script src="app2.js"></script>
+  </body>
+</html>
