@@ -85,27 +85,32 @@ body main {
   justify-content: space-around;
   width: 85%;
   height: 100%;
+  background-color: transparent;
 }
 body main .pane {
   border: 1px none var(--fg);
+  background-color: transparent;
 }
 body main #preview {
   aspect-ratio: 2/3;
   width: auto;
   height: 45%;
   margin: 0 0rem 0 0;
+  background-color: transparent;
 }
 body main #preview img {
   aspect-ratio: 2/3;
   width: 100%;
   height: auto;
   object-fit: cover;
+  background-color: transparent;
 }
 body main #output {
   aspect-ratio: 2/3;
   width: auto;
   height: 100%;
-  background-image: url(assets/White-noise.gif);
+  background-image: none;
+  background-color: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -113,12 +118,6 @@ body main #output canvas {
   width: 100%;
   height: 100%;
   display: block;
-}
-body.transparent-output main #output {
-  background-image: none;
-  background-color: transparent;
-}
-body.transparent-output main #output canvas {
   background-color: transparent;
 }
 body main #output.is-generating canvas,

@@ -1,7 +1,6 @@
 const TARGET_W = 1200;
 const TARGET_H = 1800;
 const DEFAULT_CLUSTER_COUNT = 7;
-const MAX_PARAGRAPH_TREATMENTS = 1;
 const DEFAULT_PIXELATE_MIN_BLOCKS = 2;
 const DEFAULT_PIXELATE_MAX_BLOCKS = 36;
 
@@ -10,8 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const outputPane = document.getElementById("output");
   const outputCanvas = document.getElementById("ctx-o");
   const imgInput = document.getElementById("image-upload");
-  const headerInput = document.getElementById("header-txt");
-  const subheaderInput = document.getElementById("subheader-txt");
   const clusterCountInput = document.getElementById("cluster-count");
   const clusterCountOutput = document.getElementById("cluster-count-value");
   const pixelateMinBlocksInput = document.getElementById("pixelate-min-blocks");
@@ -105,9 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setLoadingState({ active: true, progress: 5, label: "Preparing image..." });
     await nextFrame();
 
-    const headerText = headerInput.value.trim() || "CRAZY";
-    const subheaderText = subheaderInput.value.trim() || "Never ever stop having a crazy time.";
-
     try {
       await genOutput({
         image: state.srcImg,
@@ -115,8 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
         overlayLayer,
         pixelator: state.pixelator,
         sampledPixelCache: state.sampledPixelCache,
-        headerText,
-        subheaderText,
         clusterCount: state.clusterCount,
         pixelateMinBlocks: state.pixelateMinBlocks,
         pixelateMaxBlocks: state.pixelateMaxBlocks,
@@ -162,16 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
   generateButton.addEventListener("click", () => {
     void regenerate();
   });
-  headerInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      void regenerate();
-    }
-  });
-  subheaderInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      void regenerate();
-    }
-  });
 });
 
 async function genOutput({
@@ -180,8 +162,6 @@ async function genOutput({
   overlayLayer,
   pixelator,
   sampledPixelCache,
-  headerText,
-  subheaderText,
   clusterCount,
   pixelateMinBlocks,
   pixelateMaxBlocks,
@@ -259,15 +239,6 @@ async function genOutput({
 
   onProgress?.({ percent: 90, label: "Drawing poster..." });
   ctx.putImageData(composedData, 0, 0);
-  placeTextOverlays({
-    overlayLayer,
-    clusters,
-    treatmentPlan,
-    headerText,
-    subheaderText,
-    width: TARGET_W,
-    height: TARGET_H,
-  });
   await nextFrame();
   onProgress?.({ percent: 100, label: "Poster ready" });
 }
@@ -383,7 +354,7 @@ function orderClustersByDistance(primary, clusters) {
 function assignTreatments(orderedClusters) {
   const primary = orderedClusters[0];
   const plan = new Map();
-  plan.set(primary.index, { type: "solid-h1", order: 0, distNorm: 0 });
+  plan.set(primary.index, { type: "solid", order: 0, distNorm: 0 });
 
   if (orderedClusters.length === 1) {
     return plan;
@@ -393,7 +364,6 @@ function assignTreatments(orderedClusters) {
   const terminal = secondary[secondary.length - 1];
   const maxDist = Math.max(...secondary.map((cluster) => cluster.distanceToPrimary), 1);
 
-  let pCount = 0;
   for (let i = 0; i < secondary.length; i += 1) {
     const cluster = secondary[i];
     const order = i + 1;
@@ -415,13 +385,7 @@ function assignTreatments(orderedClusters) {
       continue;
     }
 
-    const shouldUseParagraph = pCount < MAX_PARAGRAPH_TREATMENTS && Math.random() < 0.5;
-    if (shouldUseParagraph) {
-      pCount += 1;
-      plan.set(cluster.index, { type: "solid-p", order, distNorm });
-    } else {
-      plan.set(cluster.index, { type: "pixelate", order, distNorm });
-    }
+    plan.set(cluster.index, { type: "solid", order, distNorm });
   }
 
   return plan;
@@ -445,7 +409,7 @@ function composeTreatments({
       continue;
     }
 
-    if (treatment.type === "solid-h1" || treatment.type === "solid-p") {
+    if (treatment.type === "solid") {
       paintClusterWithSolid(output.data, cluster.pixelIndexes, cluster.dominantColor);
       continue;
     }
@@ -485,48 +449,6 @@ function copyClusterFromImageData(targetData, sourceData, pixelIndexes) {
     targetData[i + 2] = sourceData[i + 2];
     targetData[i + 3] = sourceData[i + 3];
   }
-}
-
-function placeTextOverlays({
-  overlayLayer,
-  clusters,
-  treatmentPlan,
-  headerText,
-  subheaderText,
-  width,
-  height,
-}) {
-  const clusterByIndex = new Map(clusters.map((cluster) => [cluster.index, cluster]));
-
-  for (const [clusterIndex, treatment] of treatmentPlan.entries()) {
-    const cluster = clusterByIndex.get(clusterIndex);
-    if (!cluster) {
-      continue;
-    }
-
-    if (treatment.type === "solid-h1") {
-      const el = document.createElement("h1");
-      el.className = "cluster-h1";
-      el.textContent = headerText;
-      positionOverlay(el, cluster.centerX, cluster.centerY, width, height);
-      overlayLayer.appendChild(el);
-    }
-
-    if (treatment.type === "solid-p") {
-      const el = document.createElement("p");
-      el.className = "cluster-p";
-      el.textContent = subheaderText;
-      positionOverlay(el, cluster.centerX, cluster.centerY, width, height);
-      overlayLayer.appendChild(el);
-    }
-  }
-}
-
-function positionOverlay(el, x, y, width, height) {
-  const leftPct = (x / width) * 100;
-  const topPct = (y / height) * 100;
-  el.style.left = `${leftPct}%`;
-  el.style.top = `${topPct}%`;
 }
 
 function clearOverlays(overlayLayer) {
