@@ -1,0 +1,149 @@
+:root {
+  --fg: #545454;
+  --bg: #fe9000;
+  --pad: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #fabb69;
+  color: var(--fg);
+}
+
+body {
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  nav {
+    width: 15%;
+    height: 100%;
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    label {
+      font-size: 0.9rem;
+    }
+    input,
+    button,
+    output {
+      width: 100%;
+    }
+    output {
+      font-size: 0.9rem;
+    }
+    button {
+      margin-top: 0.35rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--fg);
+      background: #fff3de;
+      color: var(--fg);
+      cursor: pointer;
+      &:hover {
+        background: #ffe6c3;
+      }
+    }
+    .loading {
+      display: none;
+      margin-top: 0.2rem;
+      &.is-active {
+        display: block;
+      }
+      .loading-track {
+        width: 100%;
+        height: 0.5rem;
+        border: 1px solid rgba(84, 84, 84, 0.5);
+        background: rgba(255, 255, 255, 0.42);
+      }
+      .loading-fill {
+        width: 0%;
+        height: 100%;
+        background: #545454;
+        transition: width 120ms linear;
+      }
+      .loading-label {
+        margin: 0.35rem 0 0;
+        font-size: 0.82rem;
+      }
+    }
+  }
+  main {
+    padding: var(--pad);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 85%;
+    height: 100%;
+    .pane {
+      border: 1px none var(--fg);
+    }
+    #preview {
+      aspect-ratio: 2 / 3;
+      width: auto;
+      height: 45%;
+      margin: 0 0rem 0 0;
+      img {
+        aspect-ratio: 2 / 3;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+    }
+    #output {
+      aspect-ratio: 2 / 3;
+      width: auto;
+      height: 100%;
+      background-image: url(assets/White-noise.gif);
+      position: relative;
+      overflow: hidden;
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      &.is-generating {
+        canvas,
+        .text-layer {
+          opacity: 0;
+        }
+      }
+      .text-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transition: opacity 120ms linear;
+        h1,
+        p {
+          display: none;
+          position: absolute;
+          margin: 0;
+          transform: translate(-50%, -50%);
+          text-align: center;
+          text-wrap: balance;
+          color: rgba(255, 255, 255, 0.92);
+          text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        h1 {
+          font-size: clamp(1.3rem, 3.8vw, 2.7rem);
+          line-height: 1.05;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+        p {
+          font-size: clamp(0.85rem, 1.7vw, 1.2rem);
+          letter-spacing: 0.02em;
+        }
+      }
+    }
+  }
+}
