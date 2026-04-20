@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const loadingLabel = document.getElementById("loading-label");
 	const loadingTrack = loadingWrap?.querySelector(".loading-track");
 	const showGuidesToggle = document.getElementById("show-guides");
+	const saveOutputButton = document.getElementById("save-output");
 
 	if (
 		!ogImg ||
@@ -26,7 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		!loadingBar ||
 		!loadingLabel ||
 		!loadingTrack ||
-		!showGuidesToggle
+		!showGuidesToggle ||
+		!saveOutputButton
 	) {
 		console.error("app3.js: missing required DOM elements");
 		return;
@@ -252,6 +254,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	generateButton.addEventListener("click", () => {
 		void regenerate();
+	});
+
+	saveOutputButton.addEventListener("click", () => {
+		if (!state.clusters.length) {
+			console.warn("app3.js: nothing to save yet");
+			return;
+		}
+
+		const dataUrl = outputCanvas.toDataURL("image/png");
+		const link = document.createElement("a");
+		const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+		link.href = dataUrl;
+		link.download = `poster-${stamp}.png`;
+		link.click();
 	});
 
 	ogImg.addEventListener("load", () => {
@@ -503,7 +519,7 @@ function buildInteractiveClusters({ imageData, clusterIndexes, centroids }) {
 
 function colorForCluster(index, total) {
 	const hue = Math.round((index / Math.max(total, 1)) * 360);
-	return `hsl(${hue}, 90%, 52%)`;
+	return `hsl(${hue}, 0%, 92%)`;
 }
 
 function populateGuideImage(targetData, alphaData, width, height, color) {
@@ -592,7 +608,7 @@ function renderScene(state) {
 
 		if (state.activeClusterId === cluster.id && state.showGuides) {
 			ctx.save();
-			ctx.strokeStyle = "rgba(255,255,255,0.95)";
+			ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
 			ctx.lineWidth = 2;
 			ctx.strokeRect(drawX, drawY, cluster.roiCanvas.width, cluster.roiCanvas.height);
 			ctx.restore();

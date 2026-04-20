@@ -105,6 +105,9 @@ body main #preview img {
   object-fit: cover;
   background-color: transparent;
 }
+body main #preview img:not([src]) {
+  display: none;
+}
 body main #output {
   aspect-ratio: 2/3;
   width: auto;
